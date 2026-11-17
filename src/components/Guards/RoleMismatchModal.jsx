@@ -20,18 +20,27 @@ const RoleMismatchModal = ({ user, onContinue, onLogout }) => {
   const targetPort = DECOUPLED_PORTS[userRole] || 3000;
   const targetPath = ROLE_PATHS[userRole] || '/';
 
-  const handleGoToTargetPortal = () => {
+  const handleGoToTargetPortal = async () => {
     const isLocalhost = typeof window !== 'undefined' && (
       window.location.hostname === 'localhost' ||
       window.location.hostname === '127.0.0.1'
     );
     if (isLocalhost) {
-      const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-      const b64User = btoa(encodeURIComponent(JSON.stringify(user)));
-      window.location.href = `http://localhost:${targetPort}/auth-sync?token=${token}&user=${b64User}&redirect=${encodeURIComponent(targetPath)}`;
-    } else {
-      window.location.href = targetPath;
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 300);
+        await fetch(`http://localhost:${targetPort}/favicon.ico`, { mode: 'no-cors', signal: controller.signal });
+        clearTimeout(timer);
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        const b64User = btoa(encodeURIComponent(JSON.stringify(user)));
+        window.location.href = `http://localhost:${targetPort}/auth-sync?token=${token}&user=${b64User}&redirect=${encodeURIComponent(targetPath)}`;
+        return;
+      } catch {
+        window.location.href = targetPath;
+        return;
+      }
     }
+    window.location.href = targetPath;
   };
 
   return (
