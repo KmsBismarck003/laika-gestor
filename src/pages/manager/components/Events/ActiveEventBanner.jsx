@@ -18,7 +18,16 @@ const ActiveEventBanner = ({ event }) => {
             <div className="banner-content">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
                     <Badge variant="success" rounded dot>EVENTO ACTIVO</Badge>
-                    <span className="banner-date">{new Date(event.event_date).toLocaleDateString()}</span>
+                    <span className="banner-date">
+                      {event.event_date
+                        ? (() => {
+                            const raw = String(event.event_date).trim();
+                            const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                            const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : new Date(raw);
+                            return Number.isNaN(d.getTime()) ? raw : d.toLocaleDateString('es-MX');
+                          })()
+                        : 'Sin fecha'}
+                    </span>
                 </div>
                 <h1 className="banner-title">{event.name.toUpperCase()}</h1>
                 <p className="banner-subtitle">{event.venue?.toUpperCase() || 'VENUE NO DEFINIDO'} • {event.category?.toUpperCase() || 'GENERAL'}</p>

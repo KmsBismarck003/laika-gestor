@@ -5,30 +5,33 @@
 export const getImageUrl = (path) => {
     if (!path) return 'https://placehold.co/400x200?text=No+Image';
 
+    // Construct backend base URL based on current window location
+    const protocol = typeof window !== 'undefined' ? window.location.protocol : 'http:';
+    const hostname = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
+    const port = '8000';
+    const baseUrl = `${protocol}//${hostname}:${port}`;
+
     // Self-healing: if the path has double /api/api/, fix it first
     let cleanPath = path;
     if (typeof cleanPath === 'string') {
         cleanPath = cleanPath.replace('/api/api/', '/api/');
-        
-        // Extract relative upload paths to serve directly from the frontend
+
+        // If it's already an absolute URL (http/https), blob, or inline data URI, return as is
+        if (
+            cleanPath.startsWith('http') ||
+            cleanPath.startsWith('https') ||
+            cleanPath.startsWith('blob:') ||
+            cleanPath.startsWith('data:')
+        ) {
+            return cleanPath;
+        }
+
+        // Serve uploaded files through Pilgrim Gateway (:8000/uploads/...) so decoupled port 3020 resolves them reliably
         const uploadIndex = cleanPath.indexOf('uploads/');
         if (uploadIndex !== -1) {
-            return '/' + cleanPath.substring(uploadIndex);
+            return `${baseUrl}/${cleanPath.substring(uploadIndex)}`;
         }
     }
-
-    // If it's already an absolute URL (http/https) or blob, return as is
-    if (cleanPath.startsWith('http') || cleanPath.startsWith('https') || cleanPath.startsWith('blob:')) {
-        return cleanPath;
-    }
-
-    // Construct backend base URL based on current window location
-    // Use port 8000 for backend
-    const protocol = window.location.protocol;
-    const hostname = window.location.hostname;
-    // Default to port 8000 if not specified (assumption for this project)
-    const port = '8000';
-    const baseUrl = `${protocol}//${hostname}:${port}`;
 
     // Ensure path starts with /
     const finalCleanPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;

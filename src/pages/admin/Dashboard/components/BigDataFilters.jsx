@@ -19,18 +19,20 @@ const BigDataFilters = ({
 }) => {
     return (
         <Card style={{ 
-            padding: openFiltersPanel ? '1.5rem' : '1rem 1.2rem', 
-            background: 'var(--bg-card, #ffffff)', 
-            border: '1px solid var(--border-color, #e2e8f0)', 
-            boxShadow: '0 4px 20px rgba(0,0,0,0.03)', 
+            padding: openFiltersPanel ? '1.35rem' : '1rem 1.2rem', 
+            background: 'var(--manager-card-bg, var(--bg-card))', 
+            border: '1px solid var(--manager-border, var(--border-color))', 
+            boxShadow: '0 4px 20px rgba(0,0,0,0.05)', 
             borderRadius: '16px', 
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)', 
             overflow: 'hidden'
         }}>
             <button 
+                type="button"
                 onClick={() => setOpenFiltersPanel(v => !v)} 
                 style={{ 
                     width: '100%', 
+                    minHeight: '44px',
                     background: 'transparent', 
                     border: 'none', 
                     display: 'flex', 
@@ -38,20 +40,20 @@ const BigDataFilters = ({
                     justifyContent: 'space-between', 
                     padding: 0, 
                     cursor: 'pointer',
-                    marginBottom: openFiltersPanel ? '1.5rem' : '0'
+                    marginBottom: openFiltersPanel ? '1.25rem' : '0'
                 }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ background: '#f1f5f9', padding: '6px', borderRadius: '8px', color: '#0f172a' }}>
+                    <div style={{ background: 'var(--manager-card-surface, var(--bg-tertiary))', border: '1px solid var(--manager-border, var(--border-color))', padding: '7px', borderRadius: '9px', color: 'var(--manager-text, var(--text-primary))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <Filter size={16} />
                     </div>
-                    <h3 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a', margin: 0, letterSpacing: '0.5px' }}>FILTROS AVANZADOS</h3>
+                    <h3 style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--manager-text, var(--text-primary))', margin: 0, letterSpacing: '0.03em' }}>FILTROS AVANZADOS</h3>
                 </div>
-                <ChevronDown size={18} color="#64748b" style={{ transform: openFiltersPanel ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }} />
+                <ChevronDown size={18} style={{ color: 'var(--manager-text-muted, var(--text-muted))', transform: openFiltersPanel ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }} />
             </button>
             
             {openFiltersPanel && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
                     <div className="filter-group">
                         <label>Filtrar por Evento</label>
                         <select name="event_id" value={filters.event_id} onChange={handleFilterChange} className="select-premium">
@@ -109,10 +111,10 @@ const BigDataFilters = ({
                     </div>
 
                     {analysisMode === 'ML_PCA' && (
-                        <div className="filter-group" style={{ background: '#ecfdf5', padding: '10px', borderRadius: '10px', border: '1px solid #a7f3d0', marginTop: '8px' }}>
-                            <label style={{ color: '#065f46', display: 'flex', justifyContent: 'space-between' }}>
+                        <div className="filter-group" style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '10px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.35)', marginTop: '8px' }}>
+                            <label style={{ color: 'var(--manager-text, var(--text-primary))', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <span>Número de Perfiles (K)</span>
-                                <span style={{ background: '#10b981', color: '#fff', padding: '2px 6px', borderRadius: '6px', fontSize: '0.55rem' }}>RECOMENDADO: 4</span>
+                                <span style={{ background: '#10b981', color: '#ffffff', padding: '2px 6px', borderRadius: '6px', fontSize: '0.58rem', fontWeight: 700 }}>RECOMENDADO: 4</span>
                             </label>
                             <input 
                                 type="number" 
@@ -123,7 +125,7 @@ const BigDataFilters = ({
                                 min="2" max="8"
                                 style={{ borderColor: '#10b981', marginTop: '4px' }}
                             />
-                            <span style={{ fontSize: '0.6rem', color: '#047857', marginTop: '4px', lineHeight: '1.2' }}>
+                            <span style={{ fontSize: '0.68rem', color: 'var(--manager-text-secondary, var(--text-secondary))', marginTop: '4px', lineHeight: '1.35' }}>
                                 Define en cuántos grupos quieres dividir a tus clientes. Usa la optimización de Perfiles Ideales si no estás seguro.
                             </span>
                         </div>
@@ -131,33 +133,35 @@ const BigDataFilters = ({
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '0.5rem' }}>
                         <button 
+                            type="button"
                             onClick={() => analysisMode === '3D_EXPLORATION' ? executeAnalysis() : executeMLAnalysis(analysisMode)} 
                             style={{ 
-                                background: '#1e293b', 
+                                background: 'var(--manager-accent, #4f46e5)', 
                                 color: '#ffffff', 
                                 border: 'none', 
-                                padding: '0.8rem', 
+                                minHeight: '44px',
+                                padding: '0.75rem', 
                                 borderRadius: '10px', 
                                 fontWeight: 700, 
-                                fontSize: '0.8rem', 
+                                fontSize: '0.82rem', 
                                 cursor: 'pointer',
                                 transition: 'all 0.2s'
                             }}
-                            onMouseOver={(e) => e.currentTarget.style.background = '#0f172a'}
-                            onMouseOut={(e) => e.currentTarget.style.background = '#1e293b'}
                         >
                             APLICAR FILTROS
                         </button>
                         <button 
+                            type="button"
                             onClick={handleExportExcel} 
                             style={{ 
-                                background: '#f8fafc', 
+                                background: 'var(--manager-card-surface, var(--bg-tertiary))', 
                                 color: '#10b981', 
-                                border: '1px solid #10b981', 
-                                padding: '0.8rem', 
+                                border: '1px solid rgba(16, 185, 129, 0.45)', 
+                                minHeight: '44px',
+                                padding: '0.75rem', 
                                 borderRadius: '10px', 
                                 fontWeight: 700, 
-                                fontSize: '0.8rem', 
+                                fontSize: '0.82rem', 
                                 cursor: 'pointer',
                                 display: 'flex',
                                 justifyContent: 'center',
@@ -165,10 +169,8 @@ const BigDataFilters = ({
                                 gap: '8px',
                                 transition: 'all 0.2s'
                             }}
-                            onMouseOver={(e) => e.currentTarget.style.background = '#ecfdf5'}
-                            onMouseOut={(e) => e.currentTarget.style.background = '#f8fafc'}
                         >
-                            <Download size={14} /> EXPORTAR CSV
+                            <Download size={15} /> EXPORTAR CSV
                         </button>
                     </div>
                 </div>

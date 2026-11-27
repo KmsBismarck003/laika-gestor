@@ -177,7 +177,14 @@ const EventList = () => {
                                             <div className="event-cell-category">{event.category}</div>
                                         </td>
                                         <td className="event-cell-date">
-                                            {new Date(event.event_date).toLocaleDateString()}
+                                            {event.event_date
+                                              ? (() => {
+                                                  const raw = String(event.event_date).trim();
+                                                  const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                                                  const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : new Date(raw);
+                                                  return Number.isNaN(d.getTime()) ? raw : d.toLocaleDateString('es-MX');
+                                                })()
+                                              : 'Sin fecha'}
                                             <br />
                                             <small>{formatTime(event.event_time)}</small>
                                         </td>

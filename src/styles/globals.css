@@ -96,8 +96,8 @@ h3 {
 
 p {
   margin-bottom: var(--spacing-4);
-  color: #333;
-  /* Darker for industrial contrast */
+  color: var(--text-secondary);
+}
   font-size: var(--font-size-sm);
 }
 

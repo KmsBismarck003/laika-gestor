@@ -1,0 +1,747 @@
+/* ==========================================================================
+   Historial de Eventos Finalizados — Laika Gestor
+   Bento Box Tier-1 · 100% Tokens Semánticos · Responsivo 320px–4K
+   ========================================================================== */
+
+.page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 1.8vw, 1.4rem);
+  color: var(--manager-text, var(--text-primary));
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw + 0.45rem, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--manager-text, var(--text-primary));
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+  line-height: 1.45;
+}
+
+.countPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.72rem;
+  border-radius: var(--manager-radius-full, 9999px);
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  color: var(--manager-text-secondary, var(--text-secondary));
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-bg, var(--bg-secondary));
+  color: var(--manager-text, var(--text-primary));
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .actionBtn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--manager-accent, var(--primary));
+    background: var(--manager-card-hover, var(--bg-tertiary));
+  }
+}
+
+.actionBtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.actionBtnPrimary {
+  background: var(--manager-accent, var(--primary));
+  border-color: var(--manager-accent, var(--primary));
+  color: var(--bg-secondary);
+}
+
+/* ── Global KPI Bento Grid ───────────────────────────────────────────────── */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.1rem);
+}
+
+.kpiCard {
+  grid-column: span 3;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  box-shadow: var(--manager-shadow-sm, var(--shadow-sm));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kpiLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--manager-text-muted, var(--text-muted));
+}
+
+.kpiIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  color: var(--manager-text, var(--text-primary));
+  flex-shrink: 0;
+}
+
+.kpiIconAccent {
+  background: var(--manager-accent-light, var(--bg-tertiary));
+  color: var(--manager-accent, var(--text-primary));
+}
+
+.kpiIconSuccess {
+  background: var(--manager-success-bg, var(--bg-tertiary));
+  border-color: var(--manager-success-border, var(--border-color));
+  color: var(--manager-success, var(--success));
+}
+
+.kpiIconWarning {
+  background: var(--manager-warning-bg, var(--bg-tertiary));
+  border-color: var(--manager-warning-border, var(--border-color));
+  color: var(--manager-warning, var(--warning));
+}
+
+.kpiValue {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--manager-text, var(--text-primary));
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiMeta {
+  font-size: 0.77rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ── Filter Toolbar ──────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 16px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  flex-wrap: wrap;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--manager-text-muted, var(--text-muted));
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 1rem 0 2.5rem;
+  border-radius: 11px;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  color: var(--manager-text, var(--text-primary));
+  font-size: 0.875rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.searchInput::placeholder {
+  color: var(--manager-text-muted, var(--text-muted));
+}
+
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 210px;
+}
+
+.sortSelect {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 2.2rem 0 0.85rem;
+  border-radius: 11px;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  color: var(--manager-text, var(--text-primary));
+  font-size: 0.85rem;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.sortSelect option {
+  background: var(--manager-card-bg, var(--bg-secondary));
+  color: var(--manager-text, var(--text-primary));
+}
+
+.selectChevron {
+  position: absolute;
+  right: 0.75rem;
+  color: var(--manager-text-muted, var(--text-muted));
+  pointer-events: none;
+  display: inline-flex;
+}
+
+/* ── Historical Event Cards Grid ─────────────────────────────────────────── */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.15rem;
+}
+
+.eventCard {
+  border-radius: 18px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  box-shadow: var(--manager-shadow-sm, var(--shadow-sm));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eventCard:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--manager-shadow-md, var(--shadow-lg));
+    border-color: var(--manager-accent, var(--primary));
+  }
+}
+
+.cardMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mediaFallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--manager-text-muted, var(--text-muted));
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.mediaTopBadges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.26rem 0.65rem;
+  border-radius: var(--manager-radius-full, 9999px);
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  color: var(--manager-text, var(--text-primary));
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.badgeSuccess {
+  background: var(--manager-success-bg, var(--bg-secondary));
+  border-color: var(--manager-success-border, var(--border-color));
+  color: var(--manager-success, var(--success));
+}
+
+.badgeWarning {
+  background: var(--manager-warning-bg, var(--bg-secondary));
+  border-color: var(--manager-warning-border, var(--border-color));
+  color: var(--manager-warning, var(--warning));
+}
+
+.cardBody {
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--manager-text, var(--text-primary));
+  line-height: 1.25;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-top: 0.3rem;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.78rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+}
+
+/* ── Mini Funnel Block inside Card ───────────────────────────────────────── */
+.funnelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.funnelCell {
+  padding: 0.6rem 0.65rem;
+  border-radius: 11px;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border-subtle, var(--border-color));
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.funnelLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--manager-text-muted, var(--text-muted));
+}
+
+.funnelVal {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--manager-text, var(--text-primary));
+  font-variant-numeric: tabular-nums;
+}
+
+.funnelSub {
+  font-size: 0.7rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+  font-variant-numeric: tabular-nums;
+}
+
+.progressBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--manager-text-secondary, var(--text-secondary));
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--manager-radius-full, 9999px);
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border-subtle, var(--border-color));
+  overflow: hidden;
+  position: relative;
+}
+
+.progressSold {
+  height: 100%;
+  background: var(--manager-accent, var(--primary));
+  border-radius: var(--manager-radius-full, 9999px);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.progressAttended {
+  height: 100%;
+  background: var(--manager-success, var(--success));
+  border-radius: var(--manager-radius-full, 9999px);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.revenueRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--manager-border-subtle, var(--border-color));
+}
+
+.revenueLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--manager-text-muted, var(--text-muted));
+}
+
+.revenueVal {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--manager-text, var(--text-primary));
+  font-variant-numeric: tabular-nums;
+}
+
+.cardFooter {
+  padding: 0.75rem 1.1rem;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border-top: 1px solid var(--manager-border-subtle, var(--border-color));
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cardPrimaryBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 11px;
+  border: 1px solid var(--manager-accent, var(--primary));
+  background: var(--manager-accent, var(--primary));
+  color: var(--bg-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── Detailed Executive Report View ──────────────────────────────────────── */
+.reportHero {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  box-shadow: var(--manager-shadow-sm, var(--shadow-sm));
+  align-items: center;
+}
+
+.reportPoster {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reportPoster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reportHeroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.reportBentoGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.bentoPanel {
+  grid-column: span 6;
+  padding: 1.25rem;
+  border-radius: 18px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  box-shadow: var(--manager-shadow-sm, var(--shadow-sm));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bentoPanelFull {
+  grid-column: span 12;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--manager-border-subtle, var(--border-color));
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--manager-text, var(--text-primary));
+}
+
+.breakdownList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.breakdownItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border-subtle, var(--border-color));
+}
+
+.breakdownKey {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--manager-text-secondary, var(--text-secondary));
+}
+
+.breakdownVal {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--manager-text, var(--text-primary));
+  font-variant-numeric: tabular-nums;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.dataTable th {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--manager-text-muted, var(--text-muted));
+  border-bottom: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-surface, var(--bg-tertiary));
+}
+
+.dataTable td {
+  padding: 0.75rem 0.9rem;
+  font-size: 0.84rem;
+  color: var(--manager-text, var(--text-primary));
+  border-bottom: 1px solid var(--manager-border-subtle, var(--border-color));
+}
+
+.monoCode {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ── States ──────────────────────────────────────────────────────────────── */
+.stateCard {
+  padding: 3rem 1.5rem;
+  border-radius: 18px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.8rem;
+}
+
+.stateIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  color: var(--manager-text-muted, var(--text-muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stateTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--manager-text, var(--text-primary));
+}
+
+.stateDesc {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.86rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .kpiCard {
+    grid-column: span 6;
+  }
+  .bentoPanel {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 768px) {
+  .reportHero {
+    grid-template-columns: 1fr;
+  }
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+  .selectWrap {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 0.75rem;
+  }
+  .kpiCard {
+    grid-column: span 12;
+  }
+  .funnelGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .headerActions {
+    display: none;
+  }
+}
+

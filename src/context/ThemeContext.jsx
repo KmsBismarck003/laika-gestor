@@ -30,7 +30,10 @@ export const ThemeProvider = ({ children }) => {
 
       if (sidebarOnly) {
         // Modo Solo Sidebar: El contenido de la página se queda en blanco (Light Mode)
+        root.style.colorScheme = 'light';
         root.style.setProperty('--bg-primary', '#F8FAFC');
+        root.style.setProperty('--bg-body', '#F8FAFC');
+        root.style.setProperty('--laika-bg-canvas', '#F8FAFC');
         root.style.setProperty('--bg-card', '#FFFFFF');
         root.style.setProperty('--bg-secondary', '#FFFFFF');
         root.style.setProperty('--bg-tertiary', '#F1F5F9');
@@ -39,13 +42,19 @@ export const ThemeProvider = ({ children }) => {
         root.style.setProperty('--text-muted', '#64748B');
         root.style.setProperty('--border-color', '#E2E8F0');
         root.style.setProperty('--manager-card-bg', '#FFFFFF');
+        root.style.setProperty('--manager-card-surface', '#F8FAFC');
+        root.style.setProperty('--manager-card-hover', 'rgba(15, 23, 42, 0.04)');
         root.style.setProperty('--manager-text', '#0F172A');
         root.style.setProperty('--manager-text-secondary', '#475569');
         root.style.setProperty('--manager-text-muted', '#64748B');
         root.style.setProperty('--manager-border', '#E2E8F0');
+        root.style.setProperty('--manager-border-subtle', 'rgba(15, 23, 42, 0.06)');
       } else {
         // Modo Oscuro Completo en Todo el Sistema
+        root.style.colorScheme = 'dark';
         root.style.setProperty('--bg-primary', colors.bg);
+        root.style.setProperty('--bg-body', colors.bg);
+        root.style.setProperty('--laika-bg-canvas', colors.bg);
         root.style.setProperty('--bg-card', colors.card);
         root.style.setProperty('--bg-secondary', colors.card);
         root.style.setProperty('--bg-tertiary', '#18181b');
@@ -54,14 +63,20 @@ export const ThemeProvider = ({ children }) => {
         root.style.setProperty('--text-muted', '#94A3B8');
         root.style.setProperty('--border-color', colors.border);
         root.style.setProperty('--manager-card-bg', colors.card);
+        root.style.setProperty('--manager-card-surface', 'rgba(255, 255, 255, 0.04)');
+        root.style.setProperty('--manager-card-hover', 'rgba(255, 255, 255, 0.08)');
         root.style.setProperty('--manager-text', colors.text);
         root.style.setProperty('--manager-text-secondary', '#CBD5E1');
         root.style.setProperty('--manager-text-muted', '#94A3B8');
         root.style.setProperty('--manager-border', colors.border);
+        root.style.setProperty('--manager-border-subtle', 'rgba(255, 255, 255, 0.07)');
       }
     } else {
       // Light Mode (Predeterminado - Alto contraste)
+      root.style.colorScheme = 'light';
       root.style.setProperty('--bg-primary', '#F8FAFC');
+      root.style.setProperty('--bg-body', '#F8FAFC');
+      root.style.setProperty('--laika-bg-canvas', '#F8FAFC');
       root.style.setProperty('--bg-card', '#FFFFFF');
       root.style.setProperty('--bg-secondary', '#FFFFFF');
       root.style.setProperty('--bg-tertiary', '#F1F5F9');
@@ -72,10 +87,13 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty('--text-sidebar', '#FFFFFF');
       root.style.setProperty('--border-color', '#E2E8F0');
       root.style.setProperty('--manager-card-bg', '#FFFFFF');
+      root.style.setProperty('--manager-card-surface', '#F8FAFC');
+      root.style.setProperty('--manager-card-hover', 'rgba(15, 23, 42, 0.04)');
       root.style.setProperty('--manager-text', '#0F172A');
       root.style.setProperty('--manager-text-secondary', '#475569');
       root.style.setProperty('--manager-text-muted', '#64748B');
       root.style.setProperty('--manager-border', '#E2E8F0');
+      root.style.setProperty('--manager-border-subtle', 'rgba(15, 23, 42, 0.06)');
     }
   }, [theme, customColor, sidebarOnly]);
 

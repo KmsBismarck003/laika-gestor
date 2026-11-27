@@ -65,7 +65,10 @@ export const merchService = {
 
   updateAdminStatus: async (id, adminStatus) => {
     try {
-      const response = await api.put(`${MERCH_URL}/${id}/admin_status`, { admin_status: adminStatus });
+      const response = await api.put(`${MERCH_URL}/${id}/admin_status`, {
+        admin_status: adminStatus,
+        adminStatus
+      });
       return response;
     } catch (error) {
       console.error('Error updating merchandise admin status:', error);

@@ -15,7 +15,7 @@ const ManagerAnalytics = () => {
         {user ? (
           <BigDataVisualizer managerId={user.id} />
         ) : (
-          <div style={{ color: '#fff', textAlign: 'center', padding: '2rem' }}>Cargando analítica...</div>
+          <div style={{ color: 'var(--manager-text, var(--text-primary))', textAlign: 'center', padding: '2rem' }}>Cargando analítica...</div>
         )}
       </div>
     </PermissionWall>

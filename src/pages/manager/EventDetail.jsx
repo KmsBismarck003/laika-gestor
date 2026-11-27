@@ -11,6 +11,8 @@ import LiveMapViewer from './LiveMapViewer';
 import MerchandisePanel from './MerchandisePanel';
 import CourtesyDashboard from './views/CourtesyManager/CourtesyDashboard';
 import EventConfigPanel from './EventConfigPanel';
+import EventFunctionsManager from './components/EventFunctions/EventFunctionsManager';
+import { formatLocalCalendarDate } from './components/EventFunctions/hooks/useEventFunctions';
 import { 
     ArrowLeft, 
     ExternalLink, 
@@ -139,7 +141,7 @@ const EventDetail = () => {
                     </div>
                     <p style={{ marginTop: '0.45rem', color: 'var(--manager-text-muted, #64748b)', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                            <Calendar size={14} /> {event?.event_date ? new Date(event.event_date).toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) : 'Fecha no definida'}
+                            <Calendar size={14} /> {formatLocalCalendarDate(event?.event_date)}
                         </span>
                         <span>•</span>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
@@ -254,140 +256,14 @@ const EventDetail = () => {
                             </div>
                         )}
 
-                        {/* Fechas y Recintos Programados Bento Card */}
-                        <div className="bento-card">
-                            <div className="bento-card-header">
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                                    <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: 'rgba(99, 102, 241, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6366f1' }}>
-                                        <CalendarCheck size={18} />
-                                    </div>
-                                    <div>
-                                        <h3 className="bento-card-title">
-                                            Fechas y Recintos Programados
-                                        </h3>
-                                        <span style={{ fontSize: '0.8rem', color: 'var(--manager-text-muted)' }}>
-                                            {functionsList.length > 0 
-                                                ? `${functionsList.length} fecha(s) y recinto(s) registrados para esta gira` 
-                                                : '1 fecha base configurada en cartelera'}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                    <button 
-                                        type="button" 
-                                        onClick={() => fetchEventDetail()} 
-                                        className="manager-back-btn" 
-                                        title="Recargar funciones y recintos"
-                                    >
-                                        <RotateCw size={13} className={loading ? 'animate-spin' : ''} /> Actualizar
-                                    </button>
-                                </div>
-                            </div>
-
-                            {functionsList.length > 0 ? (
-                                <>
-                                    <div style={{ overflowX: 'auto' }}>
-                                        <table className="functions-bento-table">
-                                            <thead>
-                                                <tr>
-                                                    <th>Fecha</th>
-                                                    <th>Horario</th>
-                                                    <th>Recinto / Sede</th>
-                                                    <th>Ubicación</th>
-                                                    <th>Estado</th>
-                                                    <th style={{ textAlign: 'right' }}>Acción</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {paginatedFunctions.map((f, idx) => {
-                                                    const statusObj = getFunctionStatus(f.date, f.time);
-                                                    return (
-                                                        <tr key={idx}>
-                                                            <td>
-                                                                <span className="date-badge">
-                                                                    <Calendar size={12} style={{ display: 'inline', marginRight: '4px' }} />
-                                                                    {new Date(f.date).toLocaleDateString(undefined, { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}
-                                                                </span>
-                                                            </td>
-                                                            <td>
-                                                                <span className="time-badge">
-                                                                    <Clock size={12} style={{ display: 'inline', marginRight: '4px' }} />
-                                                                    {String(f.time).substring(0, 5)} hrs
-                                                                </span>
-                                                            </td>
-                                                            <td>
-                                                                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                    <span style={{ fontWeight: 700, color: 'var(--manager-text)' }}>
-                                                                        {f.venue_name || event.venue || 'Recinto Principal'}
-                                                                    </span>
-                                                                    {f.room_name && (
-                                                                        <span style={{ fontSize: '0.76rem', color: 'var(--manager-text-muted)' }}>
-                                                                            Sala: {f.room_name}
-                                                                        </span>
-                                                                    )}
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <span style={{ color: 'var(--manager-text-secondary)', fontSize: '0.85rem' }}>
-                                                                    {f.venue_city || event.location || '—'}
-                                                                    {f.venue_state && `, ${f.venue_state}`}
-                                                                </span>
-                                                            </td>
-                                                            <td>
-                                                                <span className={`status-badge ${statusObj.className}`}>
-                                                                    {statusObj.label}
-                                                                </span>
-                                                            </td>
-                                                            <td style={{ textAlign: 'right' }}>
-                                                                <button
-                                                                    type="button"
-                                                                    className="merch-btn-edit"
-                                                                    onClick={() => setActiveTab('tickets')}
-                                                                    style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem' }}
-                                                                >
-                                                                    Ver Boletos <ChevronRight size={13} />
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-                                                    );
-                                                })}
-                                            </tbody>
-                                        </table>
-                                    </div>
-
-                                    {/* Pagination for functions */}
-                                    {totalFunctionsPages > 1 && (
-                                        <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--manager-border-subtle)' }}>
-                                            <Pagination
-                                                currentPage={functionsPage}
-                                                totalPages={totalFunctionsPages}
-                                                onPageChange={setFunctionsPage}
-                                            />
-                                        </div>
-                                    )}
-                                </>
-                            ) : (
-                                <div style={{ padding: '2.5rem 1.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
-                                    <Building2 size={36} style={{ color: 'var(--manager-accent, #6366f1)', opacity: 0.6 }} />
-                                    <div style={{ maxWidth: '480px' }}>
-                                        <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--manager-text)', margin: '0 0 0.25rem 0' }}>
-                                            Recinto Principal: {event.venue || 'No asignado'}
-                                        </h4>
-                                        <p style={{ fontSize: '0.85rem', color: 'var(--manager-text-muted)', margin: 0, lineHeight: 1.45 }}>
-                                            Este evento se llevará a cabo el <strong>{event.event_date ? new Date(event.event_date).toLocaleDateString() : 'fecha por definir'}</strong> en {event.location || 'sede principal'}. No se han configurado fechas secundarias o gira multiciudad.
-                                        </p>
-                                    </div>
-                                    <Button 
-                                        variant="outline" 
-                                        onClick={() => setActiveTab('config')}
-                                        style={{ marginTop: '0.5rem', fontSize: '0.82rem' }}
-                                    >
-                                        Programar Fechas Adicionales
-                                    </Button>
-                                </div>
-                            )}
-                        </div>
+                        {/* Fechas y Recintos Programados (Edición directa, reprogramación y alta de funciones) */}
+                        <EventFunctionsManager
+                            event={event}
+                            eventId={id}
+                            loading={loading}
+                            onRefresh={() => fetchEventDetail()}
+                            onViewTickets={() => setActiveTab('tickets')}
+                        />
                     </div>
                 )}
 

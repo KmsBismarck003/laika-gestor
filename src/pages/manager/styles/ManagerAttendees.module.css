@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Gestión de Asistentes — Laika Gestor
+   Bento Box Tier-1 · 100% Tokens Semánticos · Responsivo 320px–4K
+   ========================================================================== */
+
+.page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 1.8vw, 1.35rem);
+  color: var(--manager-text, var(--text-primary));
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw + 0.45rem, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--manager-text, var(--text-primary));
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+  max-width: 660px;
+  line-height: 1.45;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-bg, var(--bg-secondary));
+  color: var(--manager-text, var(--text-primary));
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btnPrimary {
+  background: var(--manager-accent, var(--primary));
+  border-color: var(--manager-accent, var(--primary));
+  color: var(--bg-secondary);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ── KPI Strip ───────────────────────────────────────────────────────────── */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.1rem);
+}
+
+.kpiCard {
+  grid-column: span 3;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  box-shadow: var(--manager-shadow-sm, var(--shadow-sm));
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpiLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--manager-text-muted, var(--text-muted));
+}
+
+.kpiIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  color: var(--manager-text, var(--text-primary));
+}
+
+.kpiIconSuccess {
+  background: var(--manager-success-bg, var(--bg-tertiary));
+  border-color: var(--manager-success-border, var(--border-color));
+  color: var(--manager-success, var(--success));
+}
+
+.kpiIconWarning {
+  background: var(--manager-warning-bg, var(--bg-tertiary));
+  border-color: var(--manager-warning-border, var(--border-color));
+  color: var(--manager-warning, var(--warning));
+}
+
+.kpiIconAccent {
+  background: var(--manager-accent-light, var(--bg-tertiary));
+  color: var(--manager-accent, var(--text-primary));
+}
+
+.kpiValue {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  color: var(--manager-text, var(--text-primary));
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiHint {
+  font-size: 0.76rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+}
+
+/* ── Main Catalog Panel ──────────────────────────────────────────────────── */
+.panel {
+  border-radius: 20px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  box-shadow: var(--manager-shadow-sm, var(--shadow-sm));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  padding: 1rem 1.25rem;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border-bottom: 1px solid var(--manager-border, var(--border-color));
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.controlsGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(220px, 1.4fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.selectWrap,
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.eventSelect,
+.searchInput {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-bg, var(--bg-secondary));
+  color: var(--manager-text, var(--text-primary));
+  font-size: 0.875rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.eventSelect {
+  padding: 0 2.3rem 0 0.9rem;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+}
+
+.eventSelect option {
+  background: var(--manager-card-bg, var(--bg-secondary));
+  color: var(--manager-text, var(--text-primary));
+}
+
+.searchInput {
+  padding: 0 0.9rem 0 2.5rem;
+}
+
+.searchInput::placeholder {
+  color: var(--manager-text-muted, var(--text-muted));
+}
+
+.leftIcon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--manager-text-muted, var(--text-muted));
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.rightIcon {
+  position: absolute;
+  right: 0.8rem;
+  color: var(--manager-text-muted, var(--text-muted));
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.tabsRow {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--manager-card-bg, var(--bg-secondary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  gap: 0.25rem;
+}
+
+.tabBtn {
+  min-height: 38px;
+  padding: 0 0.8rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--manager-text-secondary, var(--text-secondary));
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tabBtnActive {
+  background: var(--manager-accent, var(--primary));
+  color: var(--bg-secondary);
+}
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.table th {
+  padding: 0.8rem 1.15rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--manager-text-muted, var(--text-muted));
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border-bottom: 1px solid var(--manager-border, var(--border-color));
+}
+
+.table td {
+  padding: 0.85rem 1.15rem;
+  font-size: 0.86rem;
+  color: var(--manager-text, var(--text-primary));
+  border-bottom: 1px solid var(--manager-border-subtle, var(--border-color));
+}
+
+.attendeeName {
+  font-weight: 700;
+  color: var(--manager-text, var(--text-primary));
+}
+
+.attendeeEmail {
+  font-size: 0.78rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+}
+
+.monoCode {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 7px;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  display: inline-block;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--manager-radius-full, 9999px);
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--manager-border, var(--border-color));
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  color: var(--manager-text-secondary, var(--text-secondary));
+}
+
+.badgeVerified {
+  background: var(--manager-success-bg, var(--bg-tertiary));
+  border-color: var(--manager-success-border, var(--border-color));
+  color: var(--manager-success, var(--success));
+}
+
+.stateBox {
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.stateIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--manager-card-surface, var(--bg-tertiary));
+  border: 1px solid var(--manager-border, var(--border-color));
+  color: var(--manager-text-muted, var(--text-muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stateTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--manager-text, var(--text-primary));
+}
+
+.stateDesc {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.85rem;
+  color: var(--manager-text-secondary, var(--text-secondary));
+}
+
+@media (max-width: 1024px) {
+  .kpiCard {
+    grid-column: span 6;
+  }
+  .controlsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 0.75rem;
+  }
+  .kpiCard {
+    grid-column: span 12;
+  }
+  .tabsRow {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tabBtn {
+    flex: 1;
+  }
+}
+

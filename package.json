@@ -12,10 +12,12 @@
   "dependencies": {
     "@react-oauth/google": "^0.13.5",
     "axios": "^1.20.0",
+    "konva": "^10.11.0",
     "lucide-react": "^1.41.0",
     "plotly.js": "^4.0.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-konva": "^19.3.2",
     "react-plotly.js": "^4.1.0",
     "react-router-dom": "^7.18.3",
     "recharts": "^3.10.1",

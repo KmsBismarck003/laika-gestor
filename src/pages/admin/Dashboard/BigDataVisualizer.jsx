@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { analyticsAPI } from '../../../services/miscService';
 import { eventAPI } from '../../../services/eventService';
+import { useTheme } from '../../../context/ThemeContext';
 import { Card, Modal } from '../../../components';
 import Skeleton from '../../../components/Skeleton/Skeleton';
 import Plot from 'react-plotly.js';
@@ -45,6 +46,8 @@ import {
 
 
 const BigDataVisualizer = ({ managerId = null }) => {
+    const { isDark, sidebarOnly } = useTheme();
+    const isDarkSurface = isDark && !sidebarOnly;
     const [errorDismissed, setErrorDismissed] = useState(false);
     const [zScale, setZScale] = useState(1.0);
     const [barWidth, setBarWidth] = useState(0.2);
@@ -125,15 +128,15 @@ const BigDataVisualizer = ({ managerId = null }) => {
             setHelpModalTitle('Ayuda - Predicción de Ingresos');
             setHelpModalContent(
                 <div style={{ padding: '0.5rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: '1.6' }}>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--manager-text-secondary, var(--text-secondary))', lineHeight: '1.6' }}>
                         Esta herramienta calcula <b>cuánto dinero recaudará cada uno de tus eventos al finalizar</b> basándose en las ventas actuales y el historial. Compara varios métodos para darte la proyección más exacta.
                     </p>
-                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e293b', margin: '8px 0 2px 0' }}>¿Qué es la precisión (Score R²)?</h4>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: '1.6' }}>
+                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--manager-text, var(--text-primary))', margin: '8px 0 2px 0' }}>¿Qué es la precisión (Score R²)?</h4>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--manager-text-secondary, var(--text-secondary))', lineHeight: '1.6' }}>
                         Es un porcentaje (de 0 a 100%) que indica qué tan confiable es el cálculo. Si la precisión es del 90%, significa que la predicción final de ingresos es altamente confiable y tiene un margen de error histórico de solo el 10%.
                     </p>
-                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e293b', margin: '8px 0 2px 0' }}>¿Cómo usar esta información?</h4>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: '1.6' }}>
+                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--manager-text, var(--text-primary))', margin: '8px 0 2px 0' }}>¿Cómo usar esta información?</h4>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--manager-text-secondary, var(--text-secondary))', lineHeight: '1.6' }}>
                         Te sirve para planificar pagos a proveedores antes del evento, o bien para lanzar campañas publicitarias si ves que el <b>Estimado Final</b> proyectado está muy por debajo de la ganancia máxima posible.
                     </p>
                 </div>
@@ -142,11 +145,11 @@ const BigDataVisualizer = ({ managerId = null }) => {
             setHelpModalTitle('Ayuda - Estrategia de Precios');
             setHelpModalContent(
                 <div style={{ padding: '0.5rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: '1.6' }}>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--manager-text-secondary, var(--text-secondary))', lineHeight: '1.6' }}>
                         La Inteligencia Artificial evalúa de forma automática la cantidad de boletos que se han vendido (ocupación) y te recomienda acciones comerciales al instante para que no tengas que hacer cálculos manuales.
                     </p>
-                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e293b', margin: '8px 0 2px 0' }}>Las sugerencias automáticas del sistema son:</h4>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: '1.6' }}>
+                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--manager-text, var(--text-primary))', margin: '8px 0 2px 0' }}>Las sugerencias automáticas del sistema son:</h4>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--manager-text-secondary, var(--text-secondary))', lineHeight: '1.6' }}>
                         • <b>Tarifa Dinámica (Ocupación mayor al 60%):</b> El evento tiene alta demanda. Se recomienda subir los precios un 15% para maximizar tus ingresos en las últimas entradas.<br/>
                         • <b>Estrategia de Promoción (Ocupación menor al 30%):</b> El evento se vende lento. Se recomienda lanzar 2x1 o cupones de descuento para motivar las compras y llenar el lugar.<br/>
                         • <b>Precio Estable (Ocupación entre 30% y 60%):</b> El ritmo de venta es saludable. Se sugiere mantener los precios normales.
@@ -157,11 +160,11 @@ const BigDataVisualizer = ({ managerId = null }) => {
             setHelpModalTitle('Ayuda - Pasos y Estadísticas');
             setHelpModalContent(
                 <div style={{ padding: '0.5rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: '1.6' }}>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--manager-text-secondary, var(--text-secondary))', lineHeight: '1.6' }}>
                         Muestra de forma transparente cómo se procesan y analizan los datos de tu club. Además, ofrece herramientas de mantenimiento y métricas básicas de tus finanzas.
                     </p>
-                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e293b', margin: '8px 0 2px 0' }}>¿Cómo te ayuda este apartado?</h4>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: '1.6' }}>
+                    <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--manager-text, var(--text-primary))', margin: '8px 0 2px 0' }}>¿Cómo te ayuda este apartado?</h4>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--manager-text-secondary, var(--text-secondary))', lineHeight: '1.6' }}>
                         • <b>Limpieza de Datos (Paso 2):</b> Presiona el botón para eliminar registros repetidos o vacíos, asegurando que tus reportes sean 100% correctos.<br/>
                         • <b>Métricas de Control (Abajo):</b> Te muestra tu promedio de ventas, el ingreso medio y la estabilidad de tu flujo de efectivo (si tus eventos ganan montos parecidos o si varían drásticamente).
                     </p>
@@ -444,10 +447,10 @@ const BigDataVisualizer = ({ managerId = null }) => {
 
     if (loading && (!canonicalData || canonicalData.length === 0)) {
         return (
-            <div className="analytics-premium" style={{ background: 'var(--bg-card)', color: 'var(--text-primary)', padding: '1.5rem 2rem', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
+            <div className="analytics-premium" style={{ background: 'transparent', color: 'var(--manager-text, var(--text-primary))', padding: '1.5rem 2rem', minHeight: '100dvh', fontFamily: 'Inter, system-ui, sans-serif' }}>
                 
                 {/* CABECERA PREMIUM MOCK (Espejo de header real) */}
-                <header style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', boxShadow: '0 8px 32px rgba(0,0,0,0.04)', backdropFilter: 'blur(20px)', borderRadius: '24px', padding: '1.2rem 2rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <header style={{ background: 'var(--manager-card-bg, var(--bg-card))', border: '1px solid var(--manager-border, var(--border-color))', boxShadow: '0 8px 32px rgba(0,0,0,0.04)', backdropFilter: 'blur(20px)', borderRadius: '24px', padding: '1.2rem 2rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                         <Skeleton style={{ height: '48px', width: '48px', borderRadius: '16px' }} animate />
                         <div>
@@ -457,12 +460,12 @@ const BigDataVisualizer = ({ managerId = null }) => {
                     </div>
                     <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                         {/* Mock de los 3 botones de modo */}
-                        <div style={{ display: 'flex', gap: '4px', background: 'var(--bg-primary)', padding: '6px', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+                        <div style={{ display: 'flex', gap: '4px', background: 'var(--manager-card-surface, var(--bg-tertiary))', padding: '6px', borderRadius: '16px', border: '1px solid var(--manager-border, var(--border-color))' }}>
                             <Skeleton style={{ height: '30px', width: '120px', borderRadius: '12px' }} animate />
                             <Skeleton style={{ height: '30px', width: '100px', borderRadius: '12px' }} animate />
                             <Skeleton style={{ height: '30px', width: '140px', borderRadius: '12px' }} animate />
                         </div>
-                        <div style={{ width: '1px', height: '40px', background: 'rgba(0,0,0,0.06)' }}></div>
+                        <div style={{ width: '1px', height: '40px', background: 'var(--manager-border, var(--border-color))' }}></div>
                         <div>
                             <Skeleton style={{ height: '10px', width: '80px', marginBottom: '4px' }} animate />
                             <Skeleton style={{ height: '35px', width: '160px', borderRadius: '12px' }} animate />
@@ -471,7 +474,7 @@ const BigDataVisualizer = ({ managerId = null }) => {
                     </div>
                 </header>
 
-                <div style={{ 
+                <div className="bigdata-grid-layout" style={{ 
                     display: 'grid', 
                     gridTemplateColumns: analysisMode === '3D_EXPLORATION' 
                         ? 'minmax(280px, 300px) 1fr minmax(260px, 280px)' 
@@ -482,8 +485,8 @@ const BigDataVisualizer = ({ managerId = null }) => {
                     {/* PANEL IZQUIERDO MOCK (Filtros exactos) */}
                     {analysisMode === '3D_EXPLORATION' && (
                         <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', boxShadow: '0 8px 32px rgba(0,0,0,0.04)' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.5rem', paddingBottom: '0.8rem', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
+                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--manager-border, var(--border-color))', background: 'var(--manager-card-bg, var(--bg-card))', boxShadow: '0 8px 32px rgba(0,0,0,0.04)' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.5rem', paddingBottom: '0.8rem', borderBottom: '1px solid var(--manager-border, var(--border-color))' }}>
                                     <Skeleton style={{ height: '16px', width: '16px', borderRadius: '3px' }} animate />
                                     <Skeleton style={{ height: '14px', width: '120px' }} animate />
                                 </div>
@@ -499,7 +502,7 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                         </div>
                                     ))}
                                     <Skeleton style={{ height: '38px', width: '100%', borderRadius: '12px', marginTop: '0.5rem' }} animate />
-                                    <Skeleton style={{ height: '38px', width: '100%', borderRadius: '12px', background: '#e2f5e9' }} animate />
+                                    <Skeleton style={{ height: '38px', width: '100%', borderRadius: '12px' }} animate />
                                 </div>
                             </Card>
                         </aside>
@@ -507,8 +510,8 @@ const BigDataVisualizer = ({ managerId = null }) => {
 
                     {/* PANEL CENTRAL MOCK (Gráfico 3D Simulado) */}
                     <main style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                        <Card style={{ padding: 0, overflow: 'hidden', borderRadius: '24px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', boxShadow: '0 12px 40px rgba(0,0,0,0.06)' }}>
-                            <div style={{ padding: '1.2rem 1.5rem', borderBottom: '1px solid rgba(0,0,0,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <Card style={{ padding: 0, overflow: 'hidden', borderRadius: '24px', border: '1px solid var(--manager-border, var(--border-color))', background: 'var(--manager-card-bg, var(--bg-card))', boxShadow: '0 12px 40px rgba(0,0,0,0.06)' }}>
+                            <div style={{ padding: '1.2rem 1.5rem', borderBottom: '1px solid var(--manager-border, var(--border-color))', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                     <Skeleton style={{ height: '16px', width: '16px', borderRadius: '4px' }} animate />
                                     <Skeleton style={{ height: '14px', width: '180px' }} animate />
@@ -518,11 +521,11 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                     <Skeleton style={{ height: '12px', width: '80px' }} animate />
                                 </div>
                             </div>
-                            <div style={{ height: '416px', background: '#f8fafc', position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: '12px', padding: '32px' }}>
+                            <div style={{ height: '416px', background: 'var(--manager-card-surface, var(--bg-tertiary))', position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: '12px', padding: '32px' }}>
                                 {/* Simulación de barritas 3D con Skeleton */}
                                 {[80, 140, 220, 180, 260, 190, 310, 240, 160, 110, 80].map((h, i) => (
                                     <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
-                                        <Skeleton style={{ height: `${h}px`, width: '100%', borderRadius: '8px 8px 4px 4px', background: 'linear-gradient(to top, rgba(0,0,0,0.03), rgba(0,0,0,0.12))' }} animate />
+                                        <Skeleton style={{ height: `${h}px`, width: '100%', borderRadius: '8px 8px 4px 4px' }} animate />
                                         <Skeleton style={{ height: '6px', width: '60%', marginTop: '8px' }} animate />
                                     </div>
                                 ))}
@@ -530,17 +533,17 @@ const BigDataVisualizer = ({ managerId = null }) => {
                         </Card>
 
                         {/* Métricas inferiores Mock */}
-                        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.2fr)', gap: '1.5rem' }}>
-                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--border-color)', height: '150px' }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
+                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--manager-border, var(--border-color))', height: '150px' }}>
                                 <Skeleton style={{ height: '10px', width: '120px', marginBottom: '12px' }} animate />
                                 <Skeleton style={{ height: '28px', width: '80%', marginBottom: '12px' }} animate />
                                 <Skeleton style={{ height: '12px', width: '100%', marginBottom: '8px' }} animate />
                                 <Skeleton style={{ height: '12px', width: '60%' }} animate />
                             </Card>
-                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--border-color)', height: '150px' }}>
+                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--manager-border, var(--border-color))', height: '150px' }}>
                                 <Skeleton style={{ height: '10px', width: '140px', marginBottom: '12px' }} animate />
                                 <Skeleton style={{ height: '42px', width: '60%', marginBottom: '16px' }} animate />
-                                <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #f0f0f0', paddingTop: '10px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--manager-border, var(--border-color))', paddingTop: '10px' }}>
                                     <Skeleton style={{ height: '12px', width: '120px' }} animate />
                                     <Skeleton style={{ height: '14px', width: '60px', borderRadius: '6px' }} animate />
                                 </div>
@@ -551,8 +554,8 @@ const BigDataVisualizer = ({ managerId = null }) => {
                     {/* PANEL DERECHO MOCK (Slidres y log exactos) */}
                     {analysisMode === '3D_EXPLORATION' && (
                         <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', boxShadow: '0 8px 32px rgba(0,0,0,0.04)' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.2rem', paddingBottom: '0.8rem', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
+                            <Card style={{ padding: '1.5rem', borderRadius: '24px', border: '1px solid var(--manager-border, var(--border-color))', background: 'var(--manager-card-bg, var(--bg-card))', boxShadow: '0 8px 32px rgba(0,0,0,0.04)' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.2rem', paddingBottom: '0.8rem', borderBottom: '1px solid var(--manager-border, var(--border-color))' }}>
                                     <Skeleton style={{ height: '16px', width: '16px', borderRadius: '4px' }} animate />
                                     <Skeleton style={{ height: '14px', width: '130px' }} animate />
                                 </div>
@@ -569,8 +572,8 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                 </div>
                             </Card>
 
-                            <Card style={{ padding: 0, borderRadius: '24px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', flexGrow: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-                                <div style={{ padding: '1.2rem', borderBottom: '1px solid #f0f0f0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <Card style={{ padding: 0, borderRadius: '24px', border: '1px solid var(--manager-border, var(--border-color))', background: 'var(--manager-card-bg, var(--bg-card))', flexGrow: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+                                <div style={{ padding: '1.2rem', borderBottom: '1px solid var(--manager-border, var(--border-color))', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                     <Skeleton style={{ height: '14px', width: '14px', borderRadius: '3px' }} animate />
                                     <Skeleton style={{ height: '12px', width: '150px' }} animate />
                                 </div>
@@ -592,8 +595,13 @@ const BigDataVisualizer = ({ managerId = null }) => {
         );
     }
 
+    const plotGridColor = isDarkSurface ? 'rgba(148, 163, 184, 0.22)' : '#D1D5DB';
+    const plotZeroLineColor = isDarkSurface ? 'rgba(148, 163, 184, 0.35)' : '#94A3B8';
+    const plotFontColor = isDarkSurface ? '#CBD5E1' : '#334155';
+    const plotSceneBg = isDarkSurface ? 'rgba(15, 23, 42, 0.38)' : 'rgba(248, 250, 252, 0.65)';
+
     return (
-        <div className="analytics-premium" style={{ background: 'var(--bg-card)', color: 'var(--text-primary)', padding: '1.5rem 2rem', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
+        <div className="analytics-premium" style={{ background: 'transparent', color: 'var(--manager-text, var(--text-primary))', padding: '1.25rem 1.5rem 2rem', minHeight: '100dvh', fontFamily: 'Inter, system-ui, sans-serif' }}>
             
             <BigDataHeader 
                 managerId={managerId}
@@ -613,14 +621,14 @@ const BigDataVisualizer = ({ managerId = null }) => {
                 setShowGlossary={setShowGlossary} 
             />
 
-            <div style={{ 
+            <div className="bigdata-grid-layout" style={{ 
                 display: 'grid', 
                 gridTemplateColumns: analysisMode === '3D_EXPLORATION' 
-                    ? 'minmax(280px, 300px) 1fr minmax(260px, 280px)' 
+                    ? 'minmax(260px, 290px) minmax(0, 1fr) minmax(250px, 280px)' 
                     : (analysisMode === 'ML_REGRESSION' || analysisMode === 'ML_DECISION_TREE')
-                        ? 'minmax(280px, 300px) 1fr'
-                        : '1fr', 
-                gap: '1.5rem' 
+                        ? 'minmax(260px, 290px) minmax(0, 1fr)'
+                        : 'minmax(0, 1fr)', 
+                gap: '1.25rem' 
             }}>
                 
                 {/* PANEL IZQUIERDO: FILTROS */}
@@ -645,38 +653,38 @@ const BigDataVisualizer = ({ managerId = null }) => {
                 )}
 
                 {/* PANEL CENTRAL: MONITOR 3D Y MÉTRICAS */}
-                <main style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    <Card style={{ padding: 0, overflow: 'hidden', background: 'var(--bg-card)', border: '1px solid var(--border-color)', backdropFilter: 'blur(20px)', borderRadius: '24px', boxShadow: '0 12px 40px rgba(0,0,0,0.06)' }}>
-                        <div style={{ padding: '1.2rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-primary)', border: '1px solid #E5E7EB' }}>
+                <main style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', minWidth: 0 }}>
+                    <Card style={{ padding: 0, overflow: 'hidden', background: 'var(--manager-card-bg, var(--bg-card))', border: '1px solid var(--manager-border, var(--border-color))', borderRadius: '20px', boxShadow: '0 10px 30px rgba(0,0,0,0.06)' }}>
+                        <div style={{ padding: '1.1rem 1.4rem', borderBottom: '1px solid var(--manager-border, var(--border-color))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', background: 'var(--manager-card-surface, var(--bg-tertiary))' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <div style={{ background: '#000000', padding: '6px', borderRadius: '8px', color: '#FFFFFF' }}><BarChart3 size={16}/></div>
-                                <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>RENDER SKYLINE <span style={{ color: '#94a3b8', fontWeight: 500 }}>v8.2</span></span>
+                                <div style={{ background: 'var(--manager-accent, #4f46e5)', padding: '7px', borderRadius: '9px', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BarChart3 size={16}/></div>
+                                <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--manager-text, var(--text-primary))' }}>RENDER SKYLINE <span style={{ color: 'var(--manager-text-muted, var(--text-muted))', fontWeight: 500 }}>v8.2</span></span>
                             </div>
-                            <div style={{ display: 'flex', gap: '1.2rem' }}>
+                            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
                                 <div className="tool-hint-premium"><Maximize2 size={12}/> Zoom Habilitado</div>
                                 <div className="tool-hint-premium"><Box size={12}/> {buildingShape.charAt(0).toUpperCase() + buildingShape.slice(1)}</div>
                             </div>
                         </div>
                         
-                        <div style={{ minHeight: '416px', height: (analysisMode === 'CLASS_KDD' || analysisMode === 'B2B_PROSPECTING' || analysisMode === 'ML_USER_DEMAND' || analysisMode === 'MERCH_INSIGHTS') ? 'auto' : '416px', background: '#f8fafc', position: 'relative', overflowY: 'auto' }}>
+                        <div style={{ minHeight: '416px', height: (analysisMode === 'CLASS_KDD' || analysisMode === 'B2B_PROSPECTING' || analysisMode === 'ML_USER_DEMAND' || analysisMode === 'MERCH_INSIGHTS') ? 'auto' : '416px', background: 'var(--bg-primary, var(--laika-bg-canvas))', position: 'relative', overflowY: 'auto' }}>
                             {/* CAJA DE LEYENDA PARA LOS CUADRADITOS DE COLORES */}
                             {colorMode === 'solid' && analysisMode === '3D_EXPLORATION' && (
                                 <div style={{ 
                                     position: 'absolute', top: '15px', right: '15px', 
-                                    background: 'rgba(255,255,255,0.95)', padding: '10px 15px', 
-                                    borderRadius: '12px', boxShadow: '0 4px 15px rgba(0,0,0,0.08)', 
-                                    border: '1px solid #E2E8F0', zIndex: 10,
+                                    background: 'var(--manager-card-bg, var(--bg-card))', padding: '10px 15px', 
+                                    borderRadius: '12px', boxShadow: '0 8px 20px rgba(0,0,0,0.16)', 
+                                    border: '1px solid var(--manager-border, var(--border-color))', zIndex: 10,
                                     maxHeight: '250px', overflowY: 'auto'
                                 }}>
-                                    <h4 style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px', color: '#475569', borderBottom: '1px solid #EDF2F7', paddingBottom: '4px' }}>Leyenda</h4>
+                                    <h4 style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px', color: 'var(--manager-text-muted, var(--text-muted))', borderBottom: '1px solid var(--manager-border, var(--border-color))', paddingBottom: '4px' }}>Leyenda</h4>
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                         {canonicalData.slice(0, 15).map((d, index) => (
                                             <div key={index} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.7rem', fontWeight: 700 }}>
                                                 <div style={{ width: '12px', height: '12px', borderRadius: '3px', background: solidColors[index % solidColors.length] }}></div>
-                                                <span style={{ color: '#1E293B' }}>{d.producto}</span>
+                                                <span style={{ color: 'var(--manager-text, var(--text-primary))' }}>{d.producto}</span>
                                             </div>
                                         ))}
-                                        {canonicalData.length > 15 && <div style={{ fontSize: '0.65rem', color: '#64748B', fontStyle: 'italic' }}>Y {canonicalData.length - 15} más...</div>}
+                                        {canonicalData.length > 15 && <div style={{ fontSize: '0.65rem', color: 'var(--manager-text-muted, var(--text-muted))', fontStyle: 'italic' }}>Y {canonicalData.length - 15} más...</div>}
                                     </div>
                                 </div>
                             )}
@@ -684,7 +692,7 @@ const BigDataVisualizer = ({ managerId = null }) => {
                             {(loading || mlLoading) && (
                                 <div className="loader-overlay-premium">
                                     <div className="spinner"></div>
-                                    <span style={{ fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '1px' }}>PROCESANDO DATOS...</span>
+                                    <span style={{ fontWeight: 600, color: 'var(--manager-text, var(--text-primary))', letterSpacing: '1px' }}>PROCESANDO DATOS...</span>
                                 </div>
                             )}
                             
@@ -695,11 +703,15 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                         data={render3DPlot()}
                                         layout={{
                                             autosize: true, height: 416, margin: { l: 0, r: 0, b: 0, t: 0 },
-                                            paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
+                                            paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+                                            font: { color: plotFontColor, family: 'Inter, system-ui, sans-serif' },
+                                            xaxis: { showgrid: true, gridcolor: plotGridColor, zerolinecolor: plotZeroLineColor, color: plotFontColor },
+                                            yaxis: { showgrid: true, gridcolor: plotGridColor, zerolinecolor: plotZeroLineColor, color: plotFontColor },
                                             scene: {
-                                                xaxis: { showgrid: true, gridcolor: '#D1D5DB', gridwidth: 1, zeroline: false, showticklabels: false, title: '' },
-                                                yaxis: { showgrid: true, gridcolor: '#D1D5DB', gridwidth: 1, zeroline: false, showticklabels: false, title: '' },
-                                                zaxis: { showgrid: true, gridcolor: '#D1D5DB', gridwidth: 1, zeroline: false, title: '' },
+                                                bgcolor: 'rgba(0,0,0,0)',
+                                                xaxis: { showgrid: true, showbackground: true, backgroundcolor: plotSceneBg, gridcolor: plotGridColor, gridwidth: 1, zeroline: false, showticklabels: false, title: '' },
+                                                yaxis: { showgrid: true, showbackground: true, backgroundcolor: plotSceneBg, gridcolor: plotGridColor, gridwidth: 1, zeroline: false, showticklabels: false, title: '' },
+                                                zaxis: { showgrid: true, showbackground: true, backgroundcolor: plotSceneBg, gridcolor: plotGridColor, gridwidth: 1, zeroline: false, showticklabels: false, title: '' },
                                                 camera: { eye: { x: 1.5, y: 1.5, z: 1.2 } },
                                                 aspectratio: { x: 1, y: 1, z: 0.7 }
                                             },
@@ -710,7 +722,7 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                     />
                                 </div>
                             ) : (analysisMode === 'ML_PCA' || analysisMode === 'ML_RECOMMENDATIONS' || analysisMode === 'ML_ELBOW' || analysisMode === 'ML_ANOMALY' || analysisMode === 'ML_MARKET_GAPS') ? (
-                                <div key="smart-recs-container" className="b2b-scrollable-container" style={{ padding: '1.8rem', background: '#ffffff', borderRadius: '24px', maxHeight: '650px', overflowY: 'auto' }}>
+                                <div key="smart-recs-container" className="b2b-scrollable-container" style={{ padding: '1.8rem', background: 'var(--manager-card-bg, var(--bg-card))', color: 'var(--manager-text, var(--text-primary))', borderRadius: '20px', maxHeight: '650px', overflowY: 'auto' }}>
                                     <SmartRecommendations analysisMode={analysisMode} mlData={mlData} />
                                 </div>
                             ) : analysisMode === 'ML_REGRESSION' ? (
@@ -723,8 +735,9 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                     className="b2b-scrollable-container" 
                                     style={{ 
                                         padding: '1.8rem', 
-                                        background: '#ffffff', 
-                                        borderRadius: '24px', 
+                                        background: 'var(--manager-card-bg, var(--bg-card))', 
+                                        color: 'var(--manager-text, var(--text-primary))',
+                                        borderRadius: '20px', 
                                         maxHeight: '650px', 
                                         overflowY: 'auto' 
                                     }}
@@ -737,8 +750,9 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                     className="b2b-scrollable-container" 
                                     style={{ 
                                         padding: '1.8rem', 
-                                        background: '#ffffff', 
-                                        borderRadius: '24px', 
+                                        background: 'var(--manager-card-bg, var(--bg-card))', 
+                                        color: 'var(--manager-text, var(--text-primary))',
+                                        borderRadius: '20px', 
                                         maxHeight: '650px', 
                                         overflowY: 'auto' 
                                     }}
@@ -751,8 +765,9 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                     className="b2b-scrollable-container"
                                     style={{
                                         padding: '1.8rem',
-                                        background: '#ffffff',
-                                        borderRadius: '24px',
+                                        background: 'var(--manager-card-bg, var(--bg-card))',
+                                        color: 'var(--manager-text, var(--text-primary))',
+                                        borderRadius: '20px',
                                         maxHeight: '700px',
                                         overflowY: 'auto'
                                     }}
@@ -760,7 +775,7 @@ const BigDataVisualizer = ({ managerId = null }) => {
                                     <MerchandiseSalesInsights />
                                 </div>
                             ) : (
-                                <div key="class-kdd-container" className="kdd-panel-content" style={{ padding: '1.8rem', color: '#1e293b', background: '#ffffff' }}>
+                                <div key="class-kdd-container" className="kdd-panel-content" style={{ padding: '1.8rem', color: 'var(--manager-text, var(--text-primary))', background: 'var(--manager-card-bg, var(--bg-card))' }}>
                                     <DatabaseSanitizationStatus mlData={mlData} />
                                 </div>
                             )}
@@ -841,55 +856,60 @@ const BigDataVisualizer = ({ managerId = null }) => {
             </Modal>
 
             <style>{`
-                .btn-primary { background: linear-gradient(135deg, #000000, #000000); color: white; border: none; padding: 0.7rem 1.4rem; border-radius: 12px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: 0.2s; display: flex; alignItems: center; gap: 6px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
-                .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3); }
-                .btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 0.7rem; border-radius: 12px; font-weight: 600; font-size: 0.75rem; cursor: pointer; transition: 0.2s; width: 100%; display: flex; justify-content: center; gap: 6px; }
-                .btn-secondary:hover { background: #e2e8f0; color: #0f172a; }
-                .mode-btn-premium { background: transparent; border: none; padding: 0.6rem 1rem; border-radius: 12px; font-weight: 600; font-size: 0.7rem; color: #64748b; cursor: pointer; transition: 0.2s; display: flex; alignItems: center; gap: 6px; }
-                .mode-btn-premium.active { background: #000000; color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
-                .mode-btn-premium:hover:not(.active) { color: #334155; background: rgba(255,255,255,0.3); }
+                .bigdata-grid-layout { width: 100%; }
+                @media (max-width: 1180px) {
+                    .bigdata-grid-layout { grid-template-columns: minmax(0, 1fr) !important; }
+                }
+                .btn-primary { background: var(--manager-accent, #4f46e5); color: #ffffff; border: none; padding: 0.7rem 1.4rem; border-radius: 12px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24); }
+                .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+                .btn-secondary { background: var(--manager-card-surface, var(--bg-tertiary)); color: var(--manager-text-secondary, var(--text-secondary)); border: 1px solid var(--manager-border, var(--border-color)); padding: 0.7rem; border-radius: 12px; font-weight: 600; font-size: 0.75rem; cursor: pointer; transition: 0.2s; width: 100%; display: flex; justify-content: center; gap: 6px; }
+                .btn-secondary:hover { background: var(--manager-card-hover); color: var(--manager-text, var(--text-primary)); }
+                .mode-btn-premium { background: transparent; border: none; padding: 0.6rem 1rem; border-radius: 12px; font-weight: 600; font-size: 0.7rem; color: var(--manager-text-muted, var(--text-muted)); cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+                .mode-btn-premium.active { background: var(--manager-accent, #4f46e5); color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22); }
+                .mode-btn-premium:hover:not(.active) { color: var(--manager-text, var(--text-primary)); background: var(--manager-card-hover); }
                 
                 .filter-group { display: flex; flex-direction: column; gap: 6px; }
-                .filter-group label { display: flex; align-items: center; gap: 4px; font-size: 0.65rem; font-weight: 700; color: #64748b; }
-                .input-premium, .select-premium { width: 100%; background: #ffffff; border: 1px solid #e2e8f0; padding: 0.6rem 0.8rem; border-radius: 12px; font-family: inherit; font-size: 0.8rem; color: #334155; outline: none; transition: 0.2s; }
-                .input-premium:focus, .select-premium:focus { border-color: #000000; box-shadow: 0 0 0 3px rgba(0,0,0,0.05); }
+                .filter-group label { display: flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: var(--manager-text-secondary, var(--text-secondary)); }
+                .input-premium, .select-premium { width: 100%; min-height: 44px; background: var(--manager-card-surface, var(--bg-tertiary)); border: 1px solid var(--manager-border, var(--border-color)); padding: 0.6rem 0.85rem; border-radius: 10px; font-family: inherit; font-size: 0.82rem; color: var(--manager-text, var(--text-primary)); outline: none; transition: 0.2s; }
+                .select-premium option { background: var(--manager-card-bg, var(--bg-card)); color: var(--manager-text, var(--text-primary)); }
+                .input-premium:focus, .select-premium:focus { border-color: var(--manager-accent, #4f46e5); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16); }
                 
-                .palette-btn-premium { background: #ffffff; border: 1px solid #e2e8f0; padding: 0.6rem; border-radius: 10px; font-weight: 600; font-size: 0.7rem; color: #64748b; cursor: pointer; transition: 0.2s; }
-                .palette-btn-premium.active { background: #18181B; border-color: #000000; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
-                .palette-btn-premium:hover:not(.active) { background: #f1f5f9; }
+                .palette-btn-premium { background: var(--manager-card-surface, var(--bg-tertiary)); border: 1px solid var(--manager-border, var(--border-color)); padding: 0.6rem; border-radius: 10px; font-weight: 600; font-size: 0.75rem; color: var(--manager-text-secondary, var(--text-secondary)); cursor: pointer; transition: 0.2s; }
+                .palette-btn-premium.active { background: var(--manager-accent, #4f46e5); border-color: var(--manager-accent, #4f46e5); color: #ffffff; }
+                .palette-btn-premium:hover:not(.active) { background: var(--manager-card-hover); color: var(--manager-text, var(--text-primary)); }
                 
                 .slider-group { display: flex; flex-direction: column; gap: 8px; }
                 .slider-header { display: flex; justify-content: space-between; align-items: center; }
-                .slider-header label { font-size: 0.7rem; font-weight: 600; color: #475569; }
-                .slider-val { font-size: 0.7rem; font-weight: 700; color: #000000; background: #000000; padding: 2px 8px; border-radius: 10px; }
-                .slider-premium { width: 100%; accent-color: #000000; height: 6px; border-radius: 3px; background: #e2e8f0; appearance: none; outline: none; }
-                .slider-premium::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #000000; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+                .slider-header label { font-size: 0.75rem; font-weight: 600; color: var(--manager-text-secondary, var(--text-secondary)); }
+                .slider-val { font-size: 0.7rem; font-weight: 700; color: var(--manager-text, var(--text-primary)); background: var(--manager-card-surface, var(--bg-tertiary)); border: 1px solid var(--manager-border, var(--border-color)); padding: 2px 8px; border-radius: 8px; }
+                .slider-premium { width: 100%; accent-color: var(--manager-accent, #4f46e5); height: 6px; border-radius: 3px; background: var(--manager-border, var(--border-color)); appearance: none; outline: none; }
+                .slider-premium::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--manager-accent, #4f46e5); cursor: pointer; border: 2px solid var(--manager-card-bg, var(--bg-card)); box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
                 
-                .btn-wireframe { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; border-radius: 12px; padding: 8px; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; }
-                .btn-wireframe.active { background: #000000; color: #fff; border-color: #000000; }
+                .btn-wireframe { background: var(--manager-card-surface, var(--bg-tertiary)); border: 1px solid var(--manager-border, var(--border-color)); color: var(--manager-text-secondary, var(--text-secondary)); border-radius: 10px; padding: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; }
+                .btn-wireframe.active { background: var(--manager-accent, #4f46e5); color: #ffffff; border-color: var(--manager-accent, #4f46e5); }
                 
-                .tool-hint-premium { color: #64748b; font-size: 0.7rem; font-weight: 600; display: flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 4px 10px; border-radius: 12px; }
+                .tool-hint-premium { color: var(--manager-text-secondary, var(--text-secondary)); font-size: 0.72rem; font-weight: 600; display: flex; align-items: center; gap: 6px; background: var(--manager-card-bg, var(--bg-card)); border: 1px solid var(--manager-border, var(--border-color)); padding: 5px 11px; border-radius: 999px; }
                 
                 .log-container-premium { padding: 0.5rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; flex-grow: 1; }
-                .log-row-premium { display: flex; align-items: center; padding: 0.6rem 0.5rem; border-bottom: 1px solid #f1f5f9; transition: background 0.2s; border-radius: 8px; }
-                .log-row-premium:hover { background: #18181B; cursor: default; }
-                .log-rank { font-size: 0.6rem; font-weight: 800; color: #cbd5e1; width: 20px; font-variant-numeric: tabular-nums; }
-                .log-name { font-size: 0.75rem; font-weight: 600; color: #334155; flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
-                .log-val { font-size: 0.75rem; font-weight: 800; color: #0f172a; }
+                .log-row-premium { display: flex; align-items: center; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--manager-border-subtle, var(--border-color)); transition: background 0.2s; border-radius: 8px; }
+                .log-row-premium:hover { background: var(--manager-card-hover); cursor: default; }
+                .log-rank { font-size: 0.65rem; font-weight: 800; color: var(--manager-text-muted, var(--text-muted)); width: 22px; font-variant-numeric: tabular-nums; }
+                .log-name { font-size: 0.78rem; font-weight: 600; color: var(--manager-text-secondary, var(--text-secondary)); flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
+                .log-val { font-size: 0.78rem; font-weight: 800; color: var(--manager-text, var(--text-primary)); font-variant-numeric: tabular-nums; }
                 
-                .ml-panel-content { padding: 2.5rem; height: 100%; box-sizing: border-box; overflow-y: auto; }
-                .ml-placeholder { background: rgba(0,0,0,0.05); border: 2px dashed rgba(0,0,0,0.05); color: #000000; padding: 3rem; text-align: center; border-radius: 20px; font-weight: 600; font-size: 1rem; }
+                .ml-panel-content { padding: 2rem; height: 100%; box-sizing: border-box; overflow-y: auto; color: var(--manager-text, var(--text-primary)); }
+                .ml-placeholder { background: var(--manager-card-surface, var(--bg-tertiary)); border: 1px dashed var(--manager-border, var(--border-color)); color: var(--manager-text-secondary, var(--text-secondary)); padding: 3rem; text-align: center; border-radius: 16px; font-weight: 600; font-size: 0.95rem; }
                 
                 .b2b-scrollable-container::-webkit-scrollbar { width: 6px; }
                 .b2b-scrollable-container::-webkit-scrollbar-track { background: transparent; }
-                .b2b-scrollable-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-                .b2b-scrollable-container::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+                .b2b-scrollable-container::-webkit-scrollbar-thumb { background: var(--manager-border, var(--border-color)); border-radius: 4px; }
+                .b2b-scrollable-container::-webkit-scrollbar-thumb:hover { background: var(--manager-text-muted, var(--text-muted)); }
                 
-                .loader-overlay-premium { position: absolute; inset: 0; background: rgba(255,255,255,0.7); backdrop-filter: blur(4px); z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
-                .spinner { width: 40px; height: 40px; border: 3px solid rgba(0,0,0,0.05); border-radius: 50%; border-top-color: #000000; animation: spin 1s infinite linear; }
+                .loader-overlay-premium { position: absolute; inset: 0; background: color-mix(in srgb, var(--manager-card-bg, var(--bg-card)) 78%, transparent); backdrop-filter: blur(4px); z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+                .spinner { width: 40px; height: 40px; border: 3px solid var(--manager-border, var(--border-color)); border-radius: 50%; border-top-color: var(--manager-accent, #4f46e5); animation: spin 1s infinite linear; }
                 @keyframes spin { to { transform: rotate(360deg); } }
                 
-                .error-banner-premium { position: fixed; top: 4.5rem; right: 1rem; background: rgba(239, 68, 68, 0.86); backdrop-filter: blur(8px) saturate(1.1); -webkit-backdrop-filter: blur(8px) saturate(1.1); border: 1px solid rgba(255,255,255,0.22); color: white; padding: 0.72rem 0.9rem; border-radius: 12px; box-shadow: 0 8px 18px rgba(239, 68, 68, 0.2); z-index: 1000; display: flex; align-items: flex-start; gap: 0.65rem; max-width: 300px; animation: slideUp 0.3s ease-out; }
+                .error-banner-premium { position: fixed; top: 4.5rem; right: 1rem; background: rgba(220, 38, 38, 0.92); backdrop-filter: blur(8px) saturate(1.1); -webkit-backdrop-filter: blur(8px) saturate(1.1); border: 1px solid rgba(255,255,255,0.22); color: #ffffff; padding: 0.72rem 0.9rem; border-radius: 12px; box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25); z-index: 1000; display: flex; align-items: flex-start; gap: 0.65rem; max-width: 300px; animation: slideUp 0.3s ease-out; }
                 @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
             `}</style>
         </div>

@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { ArrowLeft, Undo2, Redo2, LayoutTemplate, Save, Check } from 'lucide-react';
 import { venueAPI } from '../../../services/api';
 import { useNotification } from '../../../context/NotificationContext';
-import RowWizard from './components/RowWizard';
-import SeatCanvas from './components/SeatCanvas';
+import BlockGeneratorWizard from './components/BlockGeneratorWizard';
+import CanvasEngine from './components/CanvasEngine';
+import TemplateSelectorModal from './components/TemplateSelectorModal';
 import PropsPanel from './components/PropsPanel';
 import Toolbox from './components/Toolbox';
 import './AdminVenueMap.css';
@@ -34,10 +36,13 @@ function renumberBlock(block) {
 const AdminVenueMap = () => {
   const { roomId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const { success, error: showError } = useNotification();
+  const isManagerRoute = location.pathname.startsWith('/manager');
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState(null); // null | { type: 'ok' | 'err', text: string }
   const [roomInfo, setRoomInfo] = useState({ name: 'Sala' });
   const [totalCapacity, setTotalCapacity] = useState(0);
 
@@ -51,6 +56,8 @@ const AdminVenueMap = () => {
 
   // active tool: 'select' | 'add-seats' | 'add-stage' | 'add-screen' | 'add-aisle' | 'add-ga'
   const [activeTool, setActiveTool] = useState('select');
+  
+  const [showTemplatesModal, setShowTemplatesModal] = useState(false);
 
   const [history, setHistory] = useState([]);
   const [redoStack, setRedoStack] = useState([]);
@@ -72,9 +79,10 @@ const AdminVenueMap = () => {
       const zoomH = containerH / boundsH;
       const newZoom = Math.max(0.2, Math.min(1.2, Math.min(zoomW, zoomH) * 0.9));
       
+      // stage.x = container / 2 - centerX * zoom
       setViewBox({
-        x: 1000 - (containerW / 2) / newZoom,
-        y: 750 - (containerH / 2) / newZoom,
+        x: (containerW / 2) - (1000 * newZoom),
+        y: (containerH / 2) - (750 * newZoom),
         zoom: newZoom
       });
       return;
@@ -107,8 +115,8 @@ const AdminVenueMap = () => {
     const centerY = minY + boundsH / 2;
 
     setViewBox({
-      x: centerX - (containerW / 2) / newZoom,
-      y: centerY - (containerH / 2) / newZoom,
+      x: (containerW / 2) - (centerX * newZoom),
+      y: (containerH / 2) - (centerY * newZoom),
       zoom: newZoom
     });
   }, [components]);
@@ -120,8 +128,10 @@ const AdminVenueMap = () => {
       try {
         const res = await venueAPI.getRoomMap(roomId);
         if (res) {
-          setRoomInfo(res);
-          setTotalCapacity(res.total_capacity || res.capacity || 0);
+          const resolvedName = res.room?.name || res.name || `Sala #${roomId}`;
+          const resolvedCapacity = res.room?.capacity || res.total_capacity || res.capacity || 0;
+          setRoomInfo({ ...res, name: resolvedName });
+          setTotalCapacity(resolvedCapacity);
           if (res.layout_json?.components) {
             setComponents(res.layout_json.components);
           }
@@ -219,35 +229,40 @@ const AdminVenueMap = () => {
   // ── Wizard confirm ────────────────────────────────────────
   const handleWizardConfirm = (wizardData) => {
     snapshot();
-    const { rows, seatsPerRow, startRow, startNum, seatType, color, price, x, y } = wizardData;
+    const { rows, blocks, seatType, color, price, x, y } = wizardData;
 
-    const SEAT_R = 10;
-    const SEAT_GAP = 4;
-    const step = SEAT_R * 2 + SEAT_GAP;
+    // Attach unique IDs to blocks and seats
+    const finalBlocks = blocks.map(b => ({
+      id: uid(),
+      rowLabel: b.rowLabel,
+      seats: b.seats.map(s => ({
+        ...s,
+        id: uid()
+      }))
+    }));
 
-    const blocks = rows.map((rowLabel, ri) => {
-      const seats = Array.from({ length: seatsPerRow }, (_, ci) => ({
-        id: uid(),
-        rowLabel,
-        col: ci,
-        number: ci + startNum,
-        type: seatType || 'normal',
-        x: x + ci * step,
-        y: y + ri * step,
-      }));
-      return { id: uid(), rowLabel, seats };
-    });
+    // Calculate approximate width and height based on the seats bounding box
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    finalBlocks.forEach(b => b.seats.forEach(s => {
+      minX = Math.min(minX, s.x);
+      minY = Math.min(minY, s.y);
+      maxX = Math.max(maxX, s.x);
+      maxY = Math.max(maxY, s.y);
+    }));
 
-    const width = seatsPerRow * step;
-    const height = rows.length * step;
+    const width = maxX === -Infinity ? 100 : (maxX - minX + 20);
+    const height = maxY === -Infinity ? 100 : (maxY - minY + 20);
+
+    const firstRow = rows[0] || 'A';
+    const lastRow = rows[rows.length - 1] || 'A';
 
     const newComp = {
       id: uid(), type: 'seats',
-      name: `${rows[0]}${startNum}–${rows[rows.length - 1]}${seatsPerRow + startNum - 1}`,
+      name: `${firstRow} – ${lastRow}`,
       x, y, width, height, rotation: 0,
       color: color || '#3f3f46',
       price: price || '',
-      blocks,
+      blocks: finalBlocks,
     };
     setComponents(prev => [...prev, newComp]);
     setSelectedId(newComp.id);
@@ -393,9 +408,13 @@ const AdminVenueMap = () => {
         }))
       };
       await venueAPI.saveRoomMap(roomId, payload);
-      success('¡Mapa guardado!');
+      success('Mapa guardado correctamente');
+      setSaveFeedback({ type: 'ok', text: 'Guardado' });
+      setTimeout(() => setSaveFeedback(null), 3000);
     } catch (err) {
-      showError('Error al guardar: ' + err.message);
+      const msg = err?.message || 'Error al guardar el mapa';
+      showError('Error al guardar: ' + msg);
+      setSaveFeedback({ type: 'err', text: msg });
     } finally {
       setSaving(false);
     }
@@ -409,47 +428,70 @@ const AdminVenueMap = () => {
       {/* HEADER */}
       <header className="avm-header">
         <div className="avm-header-left">
-          <button className="avm-back-btn" onClick={() => navigate('/admin/venues')}>
-            ← VOLVER
-          </button>
-          <div className="avm-sep" />
+          {!isManagerRoute && (
+            <>
+              <button
+                className="avm-back-btn"
+                onClick={() =>
+                  window.history.length > 1
+                    ? navigate(-1)
+                    : navigate('/admin/venues')
+                }
+              >
+                <ArrowLeft size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+                VOLVER
+              </button>
+              <div className="avm-sep" />
+            </>
+          )}
           <div className="avm-title">
-            <span>{roomInfo.name}</span>
-            <span> | Editor</span>
+            {roomInfo.name}
+            <span> | Editor de sala</span>
           </div>
         </div>
 
         <div className="avm-header-center">
-          <button className="avm-icon-btn" onClick={undo} disabled={!history.length} title="Deshacer (Ctrl+Z)">↩</button>
-          <button className="avm-icon-btn" onClick={redo} disabled={!redoStack.length} title="Rehacer (Ctrl+Y)">↪</button>
+          <button className="avm-icon-btn" onClick={undo} disabled={!history.length} title="Deshacer (Ctrl+Z)">
+            <Undo2 size={15} />
+          </button>
+          <button className="avm-icon-btn" onClick={redo} disabled={!redoStack.length} title="Rehacer (Ctrl+Y)">
+            <Redo2 size={15} />
+          </button>
         </div>
 
         <div className="avm-header-right">
-          <span style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.3)' }}>
+          <span style={{ fontSize: '0.68rem', color: 'var(--color-text-secondary)' }}>
             {`${totalSeats} asientos${totalCapacity > 0 ? ` / ${totalCapacity}` : ''}`}
           </span>
           <div className="avm-sep" />
-          <button className="avm-save-btn" onClick={saveMap} disabled={saving}>
-            {saving ? '...' : '💾 GUARDAR'}
+          <button
+            className="avm-icon-btn"
+            onClick={() => setShowTemplatesModal(true)}
+            title="Usar Plantilla"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: 'auto', padding: '0 10px' }}
+          >
+            <LayoutTemplate size={14} />
+            <span>Plantillas</span>
+          </button>
+          <button
+            className="avm-save-btn"
+            onClick={saveMap}
+            disabled={saving}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              background: saveFeedback?.type === 'ok' ? '#16a34a' : undefined,
+              color: saveFeedback?.type === 'ok' ? '#ffffff' : undefined,
+            }}
+          >
+            {saveFeedback?.type === 'ok' ? <Check size={14} /> : <Save size={14} />}
+            <span>{saving ? 'Guardando...' : saveFeedback?.type === 'ok' ? 'GUARDADO' : 'GUARDAR'}</span>
           </button>
         </div>
       </header>
 
       <div className="avm-body">
-        {/* TOOLBOX */}
-        <section className="avm-surface avm-surface-side">
-          <div className="avm-surface-head">
-            <h3>Herramientas</h3>
-          </div>
-          <Toolbox
-            activeTool={activeTool}
-            setActiveTool={setActiveTool}
-            components={components}
-            selectedId={selectedId}
-            onSelectComponent={id => { setSelectedId(id); setSelectedSeats([]); }}
-          />
-        </section>
-
         {/* CANVAS */}
         <section className="avm-surface avm-surface-main">
           <div className="avm-surface-head">
@@ -464,7 +506,7 @@ const AdminVenueMap = () => {
                 <div className="avm-loading-text">Cargando mapa…</div>
               </div>
             ) : (
-              <SeatCanvas
+              <CanvasEngine
                 components={components}
                 selectedId={selectedId}
                 selectedSeats={selectedSeats}
@@ -483,14 +525,16 @@ const AdminVenueMap = () => {
               />
             )}
 
+            <Toolbox activeTool={activeTool} setActiveTool={setActiveTool} />
+
             {/* Selection action bar */}
             {selectedSeats.length > 0 && (
               <div className="avm-selection-bar" key="avm-selection-bar">
                 <span className="avm-selection-count">{selectedSeats.length}</span>
                 <span className="avm-selection-text">asientos seleccionados</span>
                 <button className="avm-sel-btn" onClick={() => changeSeatType('normal')}>Normal</button>
-                <button className="avm-sel-btn" onClick={() => changeSeatType('vip')} style={{ color: '#a855f7' }}>VIP</button>
-                <button className="avm-sel-btn" onClick={() => changeSeatType('accessible')} style={{ color: '#06b6d4' }}>Acc</button>
+                <button className="avm-sel-btn" onClick={() => changeSeatType('vip')} style={{ color: 'var(--color-info)', fontWeight: 700 }}>VIP</button>
+                <button className="avm-sel-btn" onClick={() => changeSeatType('accessible')} style={{ color: 'var(--color-success)', fontWeight: 700 }}>Acc</button>
                 <div className="avm-sep" />
                 <button className="avm-sel-btn danger" onClick={deleteSelectedSeats}>Eliminar</button>
                 <button className="avm-sel-btn" onClick={() => setSelectedSeats([])}>X</button>
@@ -544,11 +588,26 @@ const AdminVenueMap = () => {
 
       {/* WIZARD MODAL */}
       {wizard?.mode === 'seats' && (
-        <RowWizard
+        <BlockGeneratorWizard
           x={wizard.x}
           y={wizard.y}
           onConfirm={handleWizardConfirm}
           onCancel={() => { setWizard(null); setActiveTool('select'); }}
+        />
+      )}
+
+      {/* TEMPLATES MODAL */}
+      {showTemplatesModal && (
+        <TemplateSelectorModal
+          onSelectTemplate={(newComponents) => {
+            snapshot();
+            setComponents(newComponents);
+            setSelectedId(null);
+            setSelectedSeats([]);
+            setShowTemplatesModal(false);
+            setTimeout(fitToScreen, 150);
+          }}
+          onCancel={() => setShowTemplatesModal(false)}
         />
       )}
     </div>
