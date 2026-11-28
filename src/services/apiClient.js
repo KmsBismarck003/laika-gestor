@@ -2,8 +2,16 @@
  * ApiClient - Base class for HTTP requests
  */
 
-const rawBase = import.meta.env.VITE_PILGRIM_API_URL || import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
-export const API_BASE_URL = rawBase.endsWith('/api') ? rawBase : `${rawBase.replace(/\/+$/, '')}/api`;
+const isLocalHost = typeof window !== 'undefined' && window.location &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const envBase = import.meta.env.VITE_PILGRIM_API_URL || import.meta.env.VITE_API_URL || '';
+const rawBase = envBase || (isLocalHost ? 'http://localhost:8000/api' : '/api');
+export const API_BASE_URL = rawBase.replace(/\/+$/, '').endsWith('/api')
+    ? rawBase.replace(/\/+$/, '')
+    : `${rawBase.replace(/\/+$/, '')}/api`;
+export const API_HOST = API_BASE_URL.replace(/\/api\/?$/, '');
+export const WS_BASE_URL = (import.meta.env.VITE_PILGRIM_WS_URL ||
+    (isLocalHost ? 'ws://localhost:8000/api' : 'wss://laikaclub-yxdb1q.northcentralus.cloudapp.azure.com/api')).replace(/\/+$/, '');
 
 class ApiClient {
     constructor(baseURL) {

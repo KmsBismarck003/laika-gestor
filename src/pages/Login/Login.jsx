@@ -93,7 +93,8 @@ const Login = () => {
   const checkEmailLockout = async (emailToCheck) => {
     if (!emailToCheck || !/\S+@\S+\.\S+/.test(emailToCheck)) return
     try {
-      const API = import.meta.env?.VITE_PILGRIM_API_URL || import.meta.env?.VITE_API_URL || 'http://localhost:8000/api'
+      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      const API = import.meta.env?.VITE_PILGRIM_API_URL || import.meta.env?.VITE_API_URL || (isLocal ? 'http://localhost:8000/api' : '/api')
       const baseUrl = API.endsWith('/api') ? API : `${API.replace(/\/+$/, '')}/api`
       const res = await fetch(`${baseUrl}/auth/check-lockout?email=${encodeURIComponent(emailToCheck)}`)
       if (!res.ok) return
