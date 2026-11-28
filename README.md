@@ -1,133 +1,113 @@
 # Modulo Gestor de Eventos - LAIKA Club (laika-gestor)
 
-Modulo de administracion operativa y comercial para organizadores y gestores de eventos de LAIKA Club. Aplicacion web SPA desacoplada, disenada para la gestion integral del ciclo de vida de eventos, finanzas en tiempo real y catalogo de mercancia vinculada.
+Aplicacion web SPA desacoplada para organizadores y promotores de LAIKA Club, enfocada en la gestion operativa y comercial de eventos, metricas, transacciones, asistentes, publicidad, diseno de salas y mercancia.
 
 ---
 
 ## 1. Descripcion General
 
-El modulo `laika-gestor` permite a los promotores y administradores de espectaculos supervisar el rendimiento economico y logistico de sus eventos: creacion y programacion de funciones, seguimiento de boletos vendidos y recaudacion en vivo calculada sobre la base de datos transaccional, consulta de transacciones desglosadas, alta de productos de mercancia oficial para aprobacion administrativa y monitoreo de afluencia de asistentes.
+`laika-gestor` permite a usuarios con rol `gestor` o `admin` crear y administrar eventos, consultar historiales y estadisticas, revisar transacciones y asistentes, configurar publicidad, disenar mapas de salas y gestionar propuestas de mercancia.
 
-La aplicacion opera en un puerto de desarrollo independiente y se conecta a la infraestructura mediante el API Gateway Pilgrim en el puerto 8000.
+El repositorio incluye ademas un backend local opcional en `laika-gestor/backend/` (FastAPI + SQLite) documentado en [laika-gestor/backend/README.md](backend/README.md) para ejecutar el modulo de manera autonoma sin levantar todo el ecosistema de microservicios.
 
 ---
 
 ## 2. Stack Tecnologico
 
-- **Framework Web**: React 19.2.8
-- **Empaquetador y Servidor de Desarrollo**: Vite 8.2.2
-- **Enrutamiento**: React Router DOM 7.18.3
-- **Visualizacion de Graficas y Metricas**: Recharts 3.10.1 y Plotly.js 4.0.0 (con React-Plotly.js 4.1.0)
-- **Comunicacion en Tiempo Real**: Socket.IO Client 4.8.3
-- **Estilos de Componentes**: Styled-Components 6.5.3
-- **Iconografia**: Lucide React 1.41.0
-- **Linter de Alto Rendimiento**: Oxlint 1.79.0
-- **Cliente HTTP**: Axios 1.20.0
+Versiones exactas declaradas en `laika-gestor/package.json`:
+
+- **Framework Web**: `react` `^19.2.8`, `react-dom` `^19.2.8`
+- **Empaquetador y Servidor**: `vite` `^8.2.2`, `@vitejs/plugin-react` `^6.1.0`
+- **Enrutamiento**: `react-router-dom` `^7.18.3`
+- **Visualizacion de Datos**: `recharts` `^3.10.1`, `plotly.js` `^4.0.0`, `react-plotly.js` `^4.1.0`
+- **Tiempo Real**: `socket.io-client` `^4.8.3`
+- **Estilos**: `styled-components` `^6.5.3`
+- **Autenticacion OAuth**: `@react-oauth/google` `^0.13.5`
+- **Cliente HTTP**: `axios` `^1.20.0`
+- **Iconografia**: `lucide-react` `^1.41.0`
+- **Linter**: `oxlint` `^1.79.0`
 
 ---
 
-## 3. Arquitectura y Comunicacion
+## 3. Arquitectura, Puerto y Rutas
 
-- **Puerto Local**: 3020 (rango de red asignado para el rol gestor: 3020-3029)
-- **API Gateway (Pilgrim)**: `http://localhost:8000/api/manager`
-- **Mecanismo de Autenticacion**: Cabecera `Authorization: Bearer <token>` con rol verificado `gestor` o `admin`.
+- **Puerto Local**: `3020` (`vite --port 3020 --host`).
+- **Gateway**: `http://localhost:8000` (Pilgrim API Gateway o backend local en `laika-gestor/backend/`).
+- **Control de Acceso**: `ProtectedRoute` restringe el dashboard a roles `['gestor', 'admin']` dentro de `DashboardLayout` (`src/App.jsx`).
 
-```
-[ Navegador Web ]
-       |
-       | HTTP / Localhost:3020
-       v
-[ laika-gestor (Vite SPA) ]
-       |
-       | Peticiones REST con JWT
-       v
-[ Pilgrim API Gateway (Puerto 8000) ]
-       |
-       +---> /api/manager/events        ---> Microservicio Events (Puerto 8201)
-       +---> /api/manager/transactions  ---> Microservicio Events + Tickets (8201 / 8202)
-       +---> /api/manager/attendees     ---> Microservicio Tickets (Puerto 8202)
-       +---> /api/merchandise/*         ---> Microservicio Merchandise (Puerto 8203)
-```
+### Mapa Real de Rutas (`src/routes/index.js`)
 
-### Resolucion de Metricas Financieras en Tiempo Real
-El backend procesa las ventas de cada evento realizando una agregacion directa contra la tabla de boletos (`laika_tickets.tickets`), calculando:
-- `tickets_sold`: Conteo de boletos en estado `active` o `used`.
-- `revenue`: Suma del precio real de boletos confirmados.
-Esto previene discrepancias financieras entre el inventario del gestor y la persistencia transaccional.
+| Ruta | Vista / Componente | Descripcion |
+| :--- | :--- | :--- |
+| `/login` | `Login` | Inicio de sesion del gestor |
+| `/auth-sync` | `AuthSync` | Sincronizacion de sesion entre aplicaciones |
+| `/events/manage` | `EventManagerDashboard` | Panel principal de gestion de eventos |
+| `/events/manage/:id` | `EventDetail` | Detalle y edicion de evento |
+| `/events/create` | `CreateEventPage` | Alta de nuevos eventos |
+| `/events/history` | `EventHistory` | Historial de eventos |
+| `/events/statistics` | `ManagerStatsPage` | Estadisticas de eventos |
+| `/manager/analytics` | `ManagerAnalytics` | Analiticas comerciales |
+| `/manager/transactions` | `ManagerTransactions` | Listado y auditoria de transacciones |
+| `/manager/attendees` | `ManagerAttendees` | Gestion de asistentes |
+| `/manager/ads` | `ManagerAds` | Administracion de publicidad |
+| `/manager/venues/:venueId/rooms/:roomId/map` | `AdminVenueMap` | Diseno de mapa de sala |
+| `/manager/merchandise` | `ManagerMerchandise` | Constructor de mercancia |
 
 ---
 
-## 4. Funcionalidades Principales
+## 4. Estructura del Proyecto
 
-1. **Gestion del Ciclo de Vida de Eventos**:
-   - Creacion de eventos con multiples funciones, categorias y fechas.
-   - Configuracion de precios por zona y seleccion de recintos asociados.
-   - Cancelacion y edicion de metadatos de eventos programados.
-
-2. **Panel Financiero y Transaccional**:
-   - Resumen consolidado de ingresos brutos y conteo de boletos colocados.
-   - Listado detallado de transacciones por comprador, identificador de boleto y metodo de pago.
-
-3. **Administracion de Mercancia por Evento**:
-   - Registro de productos oficiales vinculados al evento (tallas, stock, precios).
-   - Envio automatico al flujo de revision para aprobacion por el administrador.
-
-4. **Monitoreo de Asistentes y Aforo**:
-   - Seguimiento del porcentaje de ocupacion de salas y recintos.
-   - Listado de asistentes acreditados para control logistico.
-
----
-
-## 5. Estructura del Proyecto
-
-```
+```text
 laika-gestor/
+├── backend/                        # Backend local opcional en FastAPI + SQLite (ver backend/README.md)
 ├── src/
-│   ├── components/          # Componentes modulares y elementos UI
-│   ├── features/            # Modulos organizados por dominio
-│   ├── hooks/               # Hooks para extraccion y suscripcion de datos
-│   ├── pages/               # Vistas principales del rol gestor
-│   │   ├── Events/          # Catalogo y formulario de alta de eventos
-│   │   ├── Analytics/       # Analitica grafica con Recharts y Plotly
-│   │   ├── Transactions/    # Auditoria de transacciones financieras
-│   │   ├── Merchandise/     # Gestion de productos del evento
-│   │   └── Attendees/       # Control de lista de asistentes
-│   ├── services/            # Clientes HTTP hacia /api/manager/*
-│   ├── styles/              # Tokens y temas de diseno
-│   ├── App.jsx              # Enrutador principal
-│   └── main.jsx             # Punto de entrada
+│   ├── assets/                     # Recursos estaticos
+│   ├── components/                 # Componentes UI, Guards (ProtectedRoute, SessionManager), ErrorBoundary, notificaciones
+│   ├── context/                    # AuthProvider, ThemeProvider, NotificationProvider, SystemProvider, SkeletonProvider
+│   ├── core/                       # Nucleo y utilidades transversales
+│   ├── features/                   # Modulos por dominio
+│   ├── hooks/                      # Custom hooks
+│   ├── layouts/                    # DashboardLayout
+│   ├── pages/
+│   │   ├── AuthSync.jsx            # Sincronizacion de autenticacion
+│   │   ├── EventManagerDashboard/  # Dashboard principal de eventos
+│   │   ├── Login/                  # Vista de acceso
+│   │   ├── admin/                  # Vistas compartidas (EventHistory, VenueMap)
+│   │   └── manager/                # EventDetail, ManagerAds, ManagerMerchandise, ManagerStatsPage y views/ (CreateEventPage, ManagerAnalytics, ManagerAttendees, ManagerTransactions)
+│   ├── routes/
+│   │   └── index.js                # Configuracion de rutas del gestor
+│   ├── services/                   # Clientes HTTP
+│   ├── specialFun/                 # Utilidades especificas
+│   ├── styles/                     # Hojas de estilo y tokens
+│   ├── utils/                      # Helpers
+│   ├── App.jsx                     # Composicion principal y rutas
+│   └── main.jsx                    # Punto de entrada
 ├── package.json
 └── vite.config.js
 ```
 
 ---
 
-## 6. Instalacion y Puesta en Marcha
+## 5. Instalacion y Ejecucion
 
 ### Prerrequisitos
-- Node.js version 18 o superior.
-- Gestor de paquetes npm version 9 o superior.
-- API Gateway Pilgrim activo en el puerto 8000.
+- Node.js 18 o superior.
+- Pilgrim API Gateway activo en el puerto `8000` (o el backend local de `laika-gestor/backend/`).
 
-### Instalacion de Dependencias
+### Comandos Disponibles (`package.json`)
 ```bash
 cd laika-gestor
 npm install
-```
 
-### Ejecucion en Entorno de Desarrollo
-```bash
+# Servidor de desarrollo en http://localhost:3020
 npm run dev
-```
-La aplicacion estara disponible en `http://localhost:3020`.
 
-### Analisis Estatico con Oxlint
-```bash
+# Analisis estatico con Oxlint
 npm run lint
-```
 
-### Compilacion para Produccion
-```bash
+# Compilacion de produccion (salida en dist/)
 npm run build
+
+# Previsualizacion del build
+npm run preview
 ```
-Genera los artefactos de distribucion en la carpeta `dist/`.
